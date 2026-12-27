@@ -1,0 +1,23 @@
+configuration:
+  cert_path:
+    name: Certificate file
+    description: >-
+      Leave blank to use CoolerControl's own self-signed certificate. For the
+      Let's Encrypt app, enter /ssl/fullchain.pem. If another CoolerControl
+      daemon connects to this one, leave this blank, because each certificate
+      renewal breaks that connection.
+  key_path:
+    name: Private key file
+    description: >-
+      The key that belongs to the certificate file. For the Let's Encrypt app,
+      enter /ssl/privkey.pem. Leave blank if the certificate file is blank.
+  sensors_detect:
+    name: Detect sensor drivers
+    description: >-
+      Look for the mainboard's fan and sensor chip at startup and load its
+      driver. Only used on x86_64 machines.
+  log_level:
+    name: Log level
+    description: How much detail CoolerControl writes to the log.
+network:
+  11987/tcp: Web UI and REST API

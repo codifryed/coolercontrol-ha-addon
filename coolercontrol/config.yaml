@@ -1,5 +1,5 @@
 name: "CoolerControl"
-version: "alpine"
+version: "1.0.0"
 slug: "coolercontrol"
 description: "Use CoolerControl to monitor and control your Home Assistant hardware"
 init: false
@@ -9,32 +9,44 @@ arch:
 url: "https://docs.coolercontrol.org"
 ports:
   11987/tcp: 11987
-  11988/tcp: 11988
 ports_description:
   11987/tcp: WebUI/REST API
-  11988/tcp: gRPC API
-image: coolercontrol/coolercontrold
-webui: "[PROTO:ssl]://[HOST]:[PORT:11987]/"
+webui: "https://[HOST]:[PORT:11987]/"
+# Sleep and power profile support, for hosts that are normal machines.
 host_dbus: true
+# The default profile blocks the /sys remount and writes that fan control needs.
 apparmor: false
+privileged:
+  # Remounts /sys writable for fan control.
+  - SYS_ADMIN
+  # Probes for the Super-I/O chip through /dev/port.
+  - SYS_RAWIO
 devices:
-  - /sys/devices/*
-  - /sys/class/hwmon/*
+  - /dev/port
+# Loads the Super-I/O driver for the detected chip.
+kernel_modules: true
+# USB coolers and fan hubs.
 usb: true
+# GPUs.
+video: true
 map:
   - type: ssl
-  - type: addon_config
+  - type: app_config
     read_only: false
     path: /etc/coolercontrol
 options:
-  web_ui_https: true
-  cert_path: /ssl/fullchain.pem
-  key_path: /ssl/privkey.pem
+  # For the Let's Encrypt app, use /ssl/fullchain.pem and /ssl/privkey.pem.
+  # Blank by default because another CoolerControl daemon connected to this one
+  # pins the certificate, so each renewal would break that connection.
+  cert_path: ""
+  key_path: ""
+  sensors_detect: true
+  log_level: info
 schema:
-  web_ui_https: bool
-  cert_path: str 
-  key_path: str
+  cert_path: str?
+  key_path: str?
+  sensors_detect: bool
+  log_level: list(error|warn|info|debug|trace)
 environment:
   CC_TLS: "ON"
-legacy: true
 watchdog: "tcp://[HOST]:[PORT:11987]"
