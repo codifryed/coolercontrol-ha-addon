@@ -1,5 +1,5 @@
 name: "CoolerControl"
-version: "1.0.0"
+version: "1.1.0"
 slug: "coolercontrol"
 description: "Use CoolerControl to monitor and control your Home Assistant hardware"
 init: false
@@ -29,6 +29,8 @@ kernel_modules: true
 usb: true
 # GPUs.
 video: true
+# Reads the temperature sensors with the label coolercontrol.
+homeassistant_api: true
 map:
   - type: ssl
   - type: app_config

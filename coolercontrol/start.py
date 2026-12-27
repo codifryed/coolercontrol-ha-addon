@@ -42,6 +42,8 @@ def main():
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
 
+    subprocess.Popen(["sh", "/sensors.sh"])
+
     os.environ.update(env)
     os.execv("/entrypoint.sh", ["/entrypoint.sh"])
 
